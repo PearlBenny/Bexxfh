@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>For You 🌷</title>
+    <style>
+        body { margin: 0; background: #fdfbf7; font-family: sans-serif; overflow: hidden; }
+        .screen { display: none; height: 100vh; justify-content: center; align-items: center; flex-direction: column; }
+        .screen.active { display: flex; }
+        .box { background: white; padding: 40px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #fce4ec; }
+        h1, h2 { color: #f06292; font-family: 'Playfair Display', serif; }
+        input { padding: 12px; border-radius: 20px; border: 2px solid #fce4ec; margin: 15px 0; width: 200px; text-align: center; }
+        button { background: #f06292; color: white; border: none; padding: 10px 30px; border-radius: 20px; cursor: pointer; }
+        .tree-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 40px; }
+        .photo-frame { width: 80px; height: 100px; background: #eee; border: 5px solid white; box-shadow: 0 5px 10px rgba(0,0,0,0.2); cursor: pointer; transition: 0.3s; }
+        .photo-frame:hover { transform: scale(1.1); }
+        #lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 100; }
+        #lightbox.active { display: flex; }
+        #lightbox img { max-width: 90%; max-height: 80%; border: 5px solid white; }
+        .player { position: fixed; bottom: 30px; }
+        #disk { width: 60px; height: 60px; background: #f06292; border-radius: 50%; cursor: pointer; animation: rotate 3s linear infinite paused; display: flex; align-items: center; justify-content: center; color: white; }
+        #disk.playing { animation-play-state: running; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <section id="screen-password" class="screen active">
+        <div class="box">
+            <h1>أهلاً بكِ</h1>
+            <input type="password" id="password-input" placeholder="كلمة السر">
+            <button onclick="checkPassword()">دخول</button>
+        </div>
+    </section>
+
+    <section id="screen-message" class="screen">
+        <div class="box">
+            <h2>Some memories are too beautiful to forget 🌷</h2>
+            <button onclick="goToMain()">التالي</button>
+        </div>
+    </section>
+
+    <section id="screen-main" class="screen">
+        <div class="tree-container">
+            <div class="photo-frame" onclick="openLightbox('photo1.jpg')"></div>
+            <div class="photo-frame" onclick="openLightbox('photo2.jpg')"></div>
+            <div class="photo-frame" onclick="openLightbox('photo3.jpg')"></div>
+            <div class="photo-frame" onclick="openLightbox('photo4.jpg')"></div>
+            <div class="photo-frame" onclick="openLightbox('photo5.jpg')"></div>
+            <div class="photo-frame" onclick="openLightbox('photo6.jpg')"></div>
+            <div class="photo-frame" onclick="openLightbox('photo7.jpg')"></div>
+            <div class="photo-frame" onclick="openLightbox('photo8.jpg')"></div>
+            <div class="photo-frame" onclick="openLightbox('photo9.jpg')"></div>
+            <div class="photo-frame" onclick="openLightbox('photo10.jpg')"></div>
+            <div class="photo-frame" onclick="openLightbox('photo11.jpg')"></div>
+            <div class="photo-frame" onclick="openLightbox('photo12.jpg')"></div>
+        </div>
+        <div class="player">
+            <audio id="audio" src="song.mp3"></audio>
+            <div id="disk" onclick="toggleAudio()">♪</div>
+        </div>
+    </section>
+
+    <div id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="">
+    </div>
+
+    <script>
+        function checkPassword() {
+            if(document.getElementById('password-input').value === 'bayan') {
+                document.getElementById('screen-password').classList.remove('active');
+                document.getElementById('screen-message').classList.add('active');
+            } else { alert("كلمة السر خطأ"); }
+        }
+
+        function goToMain() {
+            document.getElementById('screen-message').classList.remove('active');
+            document.getElementById('screen-main').classList.add('active');
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        function toggleAudio() {
+            let audio = document.getElementById('audio');
+            let disk = document.getElementById('disk');
+            if(audio.paused) { audio.play(); disk.classList.add('playing'); }
+            else { audio.pause(); disk.classList.remove('playing'); }
+        }
+    </script>
+</body>
+</html>
